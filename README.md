@@ -1,4 +1,4 @@
-# 抖音下载器 · Windows 0.1.4 · Android 0.1.1
+# 抖音下载器 · Windows 0.1.4 · Android 0.1.2
 
 [公开源码](https://github.com/a0912431221-arch/douyin-downloader) · [全部发布](https://github.com/a0912431221-arch/douyin-downloader/releases)
 
@@ -7,9 +7,9 @@
 ## 下载
 
 - Windows：[douyin-downloader-windows-x64-0.1.4.zip](https://github.com/a0912431221-arch/douyin-downloader/releases/download/v0.1.4/douyin-downloader-windows-x64-0.1.4.zip)（解压后运行 `DouyinDownloader.exe`）
-- Android：[douyin-downloader-android-0.1.1.apk](https://github.com/a0912431221-arch/douyin-downloader/releases/download/v0.1.5/douyin-downloader-android-0.1.1.apk)（调试证书签名，最低 Android 10，可覆盖 0.1.0）
+- Android：[douyin-downloader-android-0.1.2.apk](https://github.com/a0912431221-arch/douyin-downloader/releases/download/v0.1.6/douyin-downloader-android-0.1.2.apk)（调试证书签名，最低 Android 10，可覆盖 0.1.0/0.1.1）
 
-安卓 0.1.1 改动：改为直接拦截视频详情接口读取画质（不再依赖网页脚本时机）、启用 Cookie、支持“预览页面”手动验证，并加入可复制的诊断信息。
+安卓 0.1.2 改动：改用 document-start 脚本注入（页面脚本运行前装好 fetch/XHR 钩子）、页面保持在可见布局状态并轻推播放、诊断信息增加资源列表与 visibilityState；同时保留详情接口拦截作为第二条路径。
 
 
 
@@ -52,5 +52,5 @@
 真实下载、构建成功和单元测试分别记录，互不替代。明细见 `validation/RESULTS.md` 与 `validation/*.json`。
 
 - Windows 0.1.4：39 项自动化测试通过；打包后的 `app.asar` 与当前源码逐文件比对一致（`tools/verify-package.cjs`）。本次构建的 GUI 实际下载未验证；最新的真实窗口下载证据仍是 0.1.3。
-- Android 0.1.1：17 项 JUnit 测试通过；lint 0 错误 6 警告；APK 通过 v2 签名校验。真机安装、实际下载与后台行为尚未验证（构建环境未连接安卓设备）；0.1.0 在用户手机上两个模式均 20 秒超时，0.1.1 因此改为拦截详情接口并加入诊断信息。
+- Android 0.1.2：17 项 JUnit 测试通过；lint 0 错误 8 警告；APK 通过 v2 签名校验。真机安装、实际下载与后台行为尚未验证（构建环境未连接安卓设备）；0.1.0 两个模式均超时，0.1.1 诊断显示页面未请求详情接口，0.1.2 改用 document-start 注入并保留接口拦截。
 - 两个平台都建议先用一条短视频确认文件可播放，再批量使用。

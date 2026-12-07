@@ -16,6 +16,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import androidx.webkit.ScriptHandler;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -60,6 +64,7 @@ public final class MetadataCollector {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Set<String> intercepted = Collections.synchronizedSet(new HashSet<>());
     private WebView webView;
+    private ScriptHandler documentStartHandler;
     private Callback callback;
     private Diagnostics diagnostics = (event, detail) -> {};
     private String targetId;
@@ -77,6 +82,7 @@ public final class MetadataCollector {
     private int videoWidth;
     private int videoHeight;
     private int detailCount;
+    private int lastResourceCount;
     private String lastSummary = "";
 
     public MetadataCollector(Activity activity) { this.activity = activity; }
@@ -116,6 +122,16 @@ public final class MetadataCollector {
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(view, true);
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            try {
+                documentStartHandler = WebViewCompat.addDocumentStartJavaScript(view, INJECT_JS, Collections.singleton("*"));
+                log("inject-document-start", "supported");
+            } catch (Exception error) {
+                log("inject-document-start-failed", String.valueOf(error.getMessage()));
+            }
+        } else {
+            log("inject-document-start", "unsupported");
+        }
         view.setWebViewClient(new WebViewClient() {
             @Override public void onPageStarted(WebView web, String url, android.graphics.Bitmap favicon) {
                 log("page-started", shorten(url));
@@ -145,20 +161,37 @@ public final class MetadataCollector {
             }
         });
         try {
-            activity.addContentView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            view.setVisibility(View.INVISIBLE);
+            ViewGroup content = activity.findViewById(android.R.id.content);
+            if (content != null) content.addView(view, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            else activity.addContentView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            // Behind the opaque app content: laid out and "visible" to the page, but
+            // never drawn over the UI and never the first touch target.
+            view.setAlpha(0.01f);
+            view.setClickable(false);
+            view.setFocusable(false);
         } catch (Exception error) {
             log("attach-failed", String.valueOf(error.getMessage()));
         }
         view.loadUrl(videoUrl);
+        handler.postDelayed(() -> nudge(1), 2500);
+        handler.postDelayed(() -> nudge(2), 6000);
         handler.postDelayed(this::deadline, DEADLINE_MS);
+    }
+
+    private void nudge(int round) {
+        WebView view = webView;
+        if (settled || view == null) return;
+        view.evaluateJavascript(NUDGE_JS, null);
+        log("nudge", String.valueOf(round));
     }
 
     public void showPreview() {
         WebView view = webView;
         if (view == null || settled) return;
         previewVisible = true;
-        view.setVisibility(View.VISIBLE);
+        view.setAlpha(1f);
+        view.setClickable(true);
+        view.setFocusable(true);
         view.bringToFront();
         view.requestFocus();
         log("preview-shown", shorten(view.getUrl()));
@@ -168,7 +201,14 @@ public final class MetadataCollector {
         WebView view = webView;
         previewVisible = false;
         if (view == null) return;
-        view.setVisibility(View.INVISIBLE);
+        view.setAlpha(0.01f);
+        view.setClickable(false);
+        view.setFocusable(false);
+        ViewParent parent = view.getParent();
+        if (parent instanceof ViewGroup) {
+            ((ViewGroup) parent).removeView(view);
+            ((ViewGroup) parent).addView(view, 0);
+        }
         log("preview-hidden", "");
     }
 
@@ -279,8 +319,17 @@ public final class MetadataCollector {
             videoWidth = number(snapshot.get("width"));
             videoHeight = number(snapshot.get("height"));
             int videos = number(snapshot.get("videos"));
+            Object resources = snapshot.get("res");
+            int resourceCount = resources instanceof List ? ((List<?>) resources).size() : 0;
+            if (resourceCount > 0 && resourceCount != lastResourceCount) {
+                lastResourceCount = resourceCount;
+                log("resources", resourceCount + " " + shorten(String.valueOf(((List<?>) resources).get(0))));
+            }
+            Object visibility = snapshot.get("visibility");
             String summary = "videos=" + videos + " src=" + (videoSource.isEmpty() ? "-" : "yes") + " w=" + videoWidth + " h=" + videoHeight
                     + " scripts=" + (scripts instanceof List ? ((List<?>) scripts).size() : 0)
+                    + " res=" + resourceCount
+                    + " vis=" + (visibility == null ? "?" : visibility)
                     + " signal=" + PageSignals.classify(bodyHint);
             if (!summary.equals(lastSummary)) {
                 lastSummary = summary;
@@ -350,6 +399,8 @@ public final class MetadataCollector {
     private void destroyWebView() {
         WebView view = webView;
         webView = null;
+        try { if (documentStartHandler != null) documentStartHandler.remove(); } catch (Exception ignored) {}
+        documentStartHandler = null;
         if (view == null) return;
         try { view.stopLoading(); view.loadUrl("about:blank"); } catch (Exception ignored) {}
         try {
@@ -411,6 +462,12 @@ public final class MetadataCollector {
             + "XMLHttpRequest.prototype.send=function(){var x=this;try{if(wanted(this.__dl))x.addEventListener('load',function(){try{send(x.responseText);}catch(e){}});}catch(e){}return sendX.apply(this,arguments);};"
             + "return 'hooked';})()";
 
+    private static final String NUDGE_JS = "(function(){try{"
+            + "var v=document.querySelector('video');"
+            + "if(v){v.muted=true;v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}"
+            + "try{document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('resize'));}catch(e){}"
+            + "return v?'video':'none';}catch(e){return 'err';}})()";
+
     private static final String SNAPSHOT_JS = "(function(){"
             + "var all=[].slice.call(document.querySelectorAll('video'));"
             + "var vids=all.filter(function(v){var r=v.getBoundingClientRect();return r.width>80&&r.height>80;})"
@@ -421,6 +478,8 @@ public final class MetadataCollector {
             + "for(var i=0;i<nodes.length&&scripts.length<16;i++){var t=nodes[i].textContent||'';"
             + "if(t.length>4000000||bytes+t.length>4000000)continue;"
             + "if(nodes[i].id==='RENDER_DATA'||nodes[i].id==='_ROUTER_DATA'||t.indexOf('__pace_f.push')>=0||t.indexOf('_ROUTER_DATA =')>=0){scripts.push(t);bytes+=t.length;}}"
+            + "var res=[];try{res=performance.getEntriesByType('resource').map(function(e){return e.name||'';})"
+            + ".filter(function(n){return /aweme\\/detail|\\.mp4|m3u8|\\.mpd/.test(n);}).slice(0,12);}catch(e){}"
             + "var body=document.body?document.body.innerText||'':'';"
-            + "return JSON.stringify({scripts:scripts,src:v?(v.currentSrc||v.src||''):'',width:v?v.videoWidth:0,height:v?v.videoHeight:0,title:document.title||'',bodyHint:body.slice(0,300),videos:all.length});})()";
+            + "return JSON.stringify({scripts:scripts,src:v?(v.currentSrc||v.src||''):'',width:v?v.videoWidth:0,height:v?v.videoHeight:0,title:document.title||'',bodyHint:body.slice(0,300),videos:all.length,res:res,visibility:document.visibilityState||''});})()";
 }

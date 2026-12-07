@@ -1,0 +1,24 @@
+{
+  "version": "0.1.2",
+  "platform": "android",
+  "date": "2026-12-07",
+  "applicationId": "local.douyindl",
+  "versionCode": 3,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "compileSdk": 35,
+  "tests": { "total": 17, "passed": 17 },
+  "lint": { "errors": 0, "warnings": 8 },
+  "apk": "dist/douyin-downloader-android-0.1.2.apk",
+  "apkBytes": 3226803,
+  "apkSha256": "1BC71179B6792A3050E799F71797856C331BDC201B44370CE9273AF5104E12F8",
+  "signature": { "scheme": "v2", "certificate": "CN=Android Debug, O=Android, C=US" },
+  "deviceTest": "0.1.1 diagnostics from the user's phone showed details=0 (detail API never requested), videos=1 with no src, 9 scripts, no verification page",
+  "change": [
+    "document-start script injection through androidx.webkit so the fetch/XHR hook runs before page scripts",
+    "the page stays laid out and visible behind the UI instead of being INVISIBLE, so it cannot be treated as a hidden tab",
+    "play/visibility nudges at 2.5s and 6s",
+    "diagnostics now list detail/mp4/m3u8/mpd resource entries and document.visibilityState"
+  ],
+  "note": "Not verified on a device. The resource list in the next diagnostics run will show whether the page requested the detail API at all and what media URLs it used."
+}

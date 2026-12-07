@@ -43,7 +43,7 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
   $dist = Join-Path $project 'dist'
   New-Item -ItemType Directory -Path $dist -Force | Out-Null
-  $output = Join-Path $dist 'douyin-downloader-android-0.1.1.apk'
+  $output = Join-Path $dist 'douyin-downloader-android-0.1.2.apk'
   Copy-Item -LiteralPath $apk -Destination $output -Force
   Write-Host ('APK ready: ' + $output) -ForegroundColor Green
   Get-FileHash -LiteralPath $output -Algorithm SHA256
