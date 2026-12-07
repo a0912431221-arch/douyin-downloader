@@ -12,8 +12,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -106,15 +104,10 @@ public final class MediaStoreSaver {
     }
 
     static String fileName(String title) {
-        String base = title == null ? "" : title.replaceAll("[\\\\/:*?\"<>|\\x00-\\x1f]", "_").replaceAll("[. ]+$", "").trim();
-        if (base.isEmpty()) base = "抖音视频";
-        if (base.length() > 60) base = base.substring(0, 60);
-        String stamp = new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
-        return base + "-" + stamp + ".mp4";
+        return FileNames.fileName(title);
     }
 
     static boolean looksLikeMp4(byte[] header, int length) {
-        if (length < 8) return false;
-        return header[4] == 'f' && header[5] == 't' && header[6] == 'y' && header[7] == 'p';
+        return FileNames.looksLikeMp4(header, length);
     }
 }

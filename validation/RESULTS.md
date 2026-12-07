@@ -66,15 +66,15 @@
 Windows 0.1.4 新增批量队列、逐条失败/取消状态、失败重试、移除等待项、持久化下载历史。
 
 - 自动化测试 39/39 通过（新增多链接解析、队列状态机、历史持久化、主进程队列接线与渲染层队列行）。
-- 打包输出 `dist/fix-0.1.4/win-unpacked`，`app.asar` 与当前 `app/` 逐文件一致；ZIP `dist/douyin-downloader-windows-x64-0.1.4.zip`，SHA256 `F50AC9E2D0547A30F252525B2C8CE055C249D71B5F491A5D25EF6731649AE89B`。
+- 打包输出 `dist/fix-0.1.4/win-unpacked`，`app.asar` 与当前 `app/` 逐文件一致；ZIP `dist/douyin-downloader-windows-x64-0.1.4.zip`，SHA256 `1D3E2FEB6C821AB59FA406E82133980BF97EF5D14E5601A680E4D029EA0EB9E1`。
 - 打包程序在本受管 shell 中仍提前退出（退出码 9），未取得窗口，因此本版 GUI 真实下载未验证；0.1.3 的真实窗口下载记录仍是最近一次 GUI 证据。需要正常桌面复核：多条按顺序下载、失败重试、取消清空队列、最近下载可打开。
 
 安卓版 0.1.0 为新建原生 Java 工程（AGP 8.7.3、compileSdk 35、minSdk 29），不依赖第三方解析服务。
 
-- JUnit 12/12 通过（链接解析、画质选择与目标 ID 隔离、历史持久化、队列顺序/失败隔离/重试/取消）。
-- lint 0 错误 4 警告；APK 通过 v2 签名校验，`dist/douyin-downloader-android-0.1.0.apk`，SHA256 `CF1AC5DFC17C64E994033A700EEAB2C0936299A66C4DA07A2790998E0CA36570`。
+- JUnit 15/15 通过（链接解析、画质选择与目标 ID 隔离、历史持久化、队列顺序/失败隔离/重试/取消、文件名与 MP4 头校验）。
+- lint 0 错误 4 警告；APK 通过 v2 签名校验，`dist/douyin-downloader-android-0.1.0.apk`，SHA256 `D78F9334AD3C6B68B00BB2FEEF25540BA9FBC912EFD816737385A416A53D24A8`。
 - 构建环境 `adb devices` 无连接设备：真机安装、真实下载、前台服务与后台行为均未验证。
-- 画质元数据通过隐藏 WebView 的 fetch/XHR 钩子获取，再在 Java 侧按目标 ID 过滤；这是本版最大的未验证风险点。
+- 画质元数据通过隐藏 WebView 的 fetch/XHR 钩子获取，再在 Java 侧按目标 ID 过滤；WebView 现在插入到应用内容层之后，不会截获触摸。这仍是本版最大的未验证风险点。
 
 
 ## 0.1.4 后续待验证

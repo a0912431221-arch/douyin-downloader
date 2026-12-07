@@ -212,13 +212,17 @@ function runItem(item, quality, signal) {
 }
 async function runQueue(quality) {
   queueQuality = quality;
-  await queue.run(async (item, { signal }) => {
-    const outcome = await runItem(item, quality, signal);
-    if (outcome.state === 'done') return outcome.result;
-    const error = new Error(outcome.message || '下载失败。');
-    if (outcome.state === 'canceled') error.name = 'AbortError';
-    throw error;
-  }).catch(() => {});
+  for (;;) {
+    await queue.run(async (item, { signal }) => {
+      const outcome = await runItem(item, quality, signal);
+      if (outcome.state === 'done') return outcome.result;
+      const error = new Error(outcome.message || '下载失败。');
+      if (outcome.state === 'canceled') error.name = 'AbortError';
+      throw error;
+    }).catch(() => {});
+    // A retry can land just as the loop drains; pick it up instead of leaving it pending.
+    if (queue.snapshot().counts.pending === 0) break;
+  }
   if (active) stop('已取消。');
   clearPreview();
   diagnostic('queue-finished');

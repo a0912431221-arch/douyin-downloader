@@ -74,9 +74,8 @@ public final class MetadataCollector {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setUserAgentString(USER_AGENT);
         settings.setSupportMultipleWindows(false);
-        // A real viewport keeps the player's own requests flowing; the surface is
-        // effectively invisible and never consumes touches.
-        view.setAlpha(0.01f);
+        // A real viewport keeps the player's own requests flowing. It is inserted
+        // behind the opaque app content so it never receives touches or shows through.
         view.setClickable(false);
         view.setFocusable(false);
         view.addJavascriptInterface(new Bridge(), "dlBridge");
@@ -93,7 +92,8 @@ public final class MetadataCollector {
             }
         });
         try {
-            activity.addContentView(view, new FrameLayout.LayoutParams(1080, 1920));
+            ViewGroup content = activity.findViewById(android.R.id.content);
+            if (content != null) content.addView(view, 0, new FrameLayout.LayoutParams(1080, 1920));
         } catch (Exception ignored) {
             // An unattached WebView still executes pages; attach is only a compatibility aid.
         }

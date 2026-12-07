@@ -7,16 +7,16 @@
   "minSdk": 29,
   "targetSdk": 35,
   "compileSdk": 35,
-  "tests": { "total": 12, "passed": 12, "classes": ["LinkParserTest", "QualityPickerTest", "HistoryStoreTest", "QueueRunnerTest"] },
+  "tests": { "total": 15, "passed": 15, "classes": ["LinkParserTest", "QualityPickerTest", "HistoryStoreTest", "QueueRunnerTest", "FileNamesTest"] },
   "lint": {
     "errors": 0,
     "warnings": 4,
     "warningTypes": ["SetJavaScriptEnabled", "Overdraw", "ButtonStyle x2"]
   },
   "apk": "dist/douyin-downloader-android-0.1.0.apk",
-  "apkBytes": 159202,
-  "apkSha256": "CF1AC5DFC17C64E994033A700EEAB2C0936299A66C4DA07A2790998E0CA36570",
+  "apkBytes": 159482,
+  "apkSha256": "D78F9334AD3C6B68B00BB2FEEF25540BA9FBC912EFD816737385A416A53D24A8",
   "signature": { "scheme": "v2", "certificate": "CN=Android Debug, O=Android, C=US" },
   "deviceTest": "not run; no Android device connected to this build environment",
-  "note": "Metadata acquisition relies on a WebView fetch/XHR hook; Android 16 device verification of real download, quality selection and background service behaviour is pending."
+  "note": "The off-screen WebView is inserted behind the app content so it cannot capture touches. Metadata acquisition still relies on a WebView fetch/XHR hook; Android 16 device verification of real download, quality selection and background service behaviour is pending."
 }
