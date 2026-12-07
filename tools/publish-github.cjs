@@ -88,8 +88,6 @@ async function main() {
   try { exec('git', ['remote', 'get-url', 'origin']); exec('git', ['remote', 'set-url', 'origin', remote]); }
   catch { exec('git', ['remote', 'add', 'origin', remote]); }
   exec('git', ['push', '--quiet', 'origin', `${branch}:refs/heads/${branch}`]);
-  // Never leave the token inside .git/config.
-  exec('git', ['remote', 'set-url', 'origin', `https://github.com/${owner}/${repository}.git`]);
   steps.push(`pushed ${branch}`);
 
   try { exec('git', ['rev-parse', '--verify', 'refs/tags/' + tag]); }
@@ -138,10 +136,12 @@ async function main() {
   }
 
   const page = `https://github.com/${owner}/${repository}`;
+  exec('git', ['remote', 'set-url', 'origin', `${page}.git`]);
   console.log(JSON.stringify({ ok: true, repo: page, release: `${page}/releases/tag/${tag}`, steps }, null, 2));
 }
 
 main().catch(error => {
+  try { execFileSync('git', ['remote', 'set-url', 'origin', `https://github.com/${owner}/${repository}.git`], { cwd: root }); } catch {}
   console.error(JSON.stringify({ ok: false, error: error.message }, null, 2));
   process.exit(1);
 });
