@@ -3,6 +3,8 @@ package local.douyindl;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
@@ -25,6 +27,10 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -37,6 +43,7 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final List<String> logs = Collections.synchronizedList(new ArrayList<>());
 
     private DownloadQueue queue;
     private HistoryStore history;
@@ -50,6 +57,8 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
     private Button paste;
     private Button start;
     private Button cancel;
+    private Button previewPage;
+    private Button diagnosticsButton;
     private ProgressBar progress;
     private TextView status;
     private TextView qualityStatus;
@@ -91,6 +100,11 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
         });
         start.setOnClickListener(view -> startBatch());
         cancel.setOnClickListener(view -> cancelAll());
+        previewPage = findViewById(R.id.preview_page);
+        diagnosticsButton = findViewById(R.id.diagnostics);
+        previewPage.setOnClickListener(view -> togglePreview());
+        diagnosticsButton.setOnClickListener(view -> showDiagnostics());
+        logDiagnostic("app-start", "");
         fromIntent(getIntent());
         renderHistory();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -130,6 +144,59 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
         if (text != null && !text.isEmpty()) share.setText(text);
     }
 
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (collector != null && collector.isPreviewVisible()) {
+            collector.hidePreview();
+            status.setText("已关闭预览，读取仍在进行。");
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    private void togglePreview() {
+        if (collector == null) return;
+        if (collector.isPreviewVisible()) {
+            collector.hidePreview();
+            status.setText("已关闭预览，读取仍在进行。");
+            return;
+        }
+        if (collector.hasPage()) {
+            collector.showPreview();
+            status.setText("已显示页面：完成验证或等视频播放后，按返回键关闭预览。");
+            return;
+        }
+        status.setText("当前没有正在读取的页面。请先点“解析并下载”，在读取画质期间点此查看页面。");
+    }
+
+    private void showDiagnostics() {
+        String text;
+        synchronized (logs) {
+            int from = Math.max(0, logs.size() - 120);
+            text = String.join("\n", logs.subList(from, logs.size()));
+        }
+        if (text.isEmpty()) text = "暂无诊断信息。先点“解析并下载”再来看。";
+        final String report = text;
+        new AlertDialog.Builder(this)
+                .setTitle("诊断信息（可复制后发给开发者）")
+                .setMessage(report)
+                .setPositiveButton("复制", (dialog, which) -> {
+                    ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("douyin-diagnostics", report));
+                    status.setText("诊断信息已复制到剪贴板。");
+                })
+                .setNegativeButton("关闭", null)
+                .show();
+    }
+
+    private void logDiagnostic(String event, String detail) {
+        String line = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date()) + " " + event
+                + (detail == null || detail.isEmpty() ? "" : " " + detail);
+        logs.add(line);
+        while (logs.size() > 400) logs.remove(0);
+    }
+
     private void startBatch() {
         if (current != null) { status.setText("已有任务在进行，请先取消。"); return; }
         List<String> links;
@@ -146,6 +213,7 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
             return;
         }
         status.setText("已加入 " + result.added + " 条链接" + (result.duplicates > 0 ? "（跳过重复 " + result.duplicates + " 条）" : "") + "，开始下载。");
+        logDiagnostic("batch", "added=" + result.added + " duplicates=" + result.duplicates + " mode=" + qualityMode);
         progress.setProgress(0);
         qualityStatus.setText("");
         renderQueue();
@@ -175,6 +243,7 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
         renderQueue();
         setBusy(true);
         status.setText("正在解析链接…（第 " + position(item) + " / " + queue.items().size() + " 条）");
+        logDiagnostic("resolve-start", item.url);
         worker.execute(() -> {
             try {
                 String resolved = LinkParser.videoIdOf(item.url) != null
@@ -194,6 +263,7 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
     private void acquire(DownloadQueue.Item item, String pageUrl, String videoId) {
         if (current != item) return;
         status.setText("链接已解析，正在后台读取画质…");
+        logDiagnostic("acquire", pageUrl + " mode=" + qualityMode);
         collector.start(pageUrl, videoId, qualityMode, new MetadataCollector.Callback() {
             @Override public void onReady(String url, int width, int height, String description, String title) {
                 if (current != item) return;
@@ -208,12 +278,13 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
                 status.setText(message);
                 failCurrent(message);
             }
-        });
+        }, this::logDiagnostic);
     }
 
     private void failCurrent(String message) {
         DownloadQueue.Item item = current;
         current = null;
+        logDiagnostic("item-failed", message);
         if (item != null) queue.markFailed(item, message);
         setBusy(false);
         renderQueue();
@@ -236,6 +307,7 @@ public final class MainActivity extends Activity implements DownloadBus.Listener
         main.post(() -> {
             DownloadQueue.Item item = current;
             current = null;
+            logDiagnostic("download-finished", success + " " + message);
             if (item != null) {
                 if (success) queue.markDone(item, fileUri, 0, currentQualityText);
                 else queue.markFailed(item, message);

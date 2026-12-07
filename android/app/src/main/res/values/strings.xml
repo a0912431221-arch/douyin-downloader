@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">抖音下载</string>
-    <string name="tagline">ANDROID · 0.1.0 · 最高可用画质</string>
+    <string name="tagline">ANDROID · 0.1.1 · 最高可用画质</string>
     <string name="headline">把喜欢的视频，保存到手机。</string>
     <string name="intro">粘贴一条或多条抖音分享链接，按顺序下载。也可以从抖音「分享」直接发送到本应用。</string>
     <string name="share_label">抖音分享内容（每行一条，最多 20 条）</string>
@@ -11,6 +11,8 @@
     <string name="quality_current">当前播放画质（兼容模式）</string>
     <string name="start">解析并下载</string>
     <string name="cancel">取消</string>
+    <string name="preview_page">预览页面（手动验证）</string>
+    <string name="diagnostics">诊断信息</string>
     <string name="idle">准备好了。粘贴抖音分享链接后开始。</string>
     <string name="history_title">最近下载（保存在 下载/抖音下载）</string>
     <string name="history_empty">还没有下载记录。</string>

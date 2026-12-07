@@ -1,0 +1,24 @@
+{
+  "version": "0.1.1",
+  "platform": "android",
+  "date": "2026-12-07",
+  "applicationId": "local.douyindl",
+  "versionCode": 2,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "compileSdk": 35,
+  "tests": { "total": 17, "passed": 17, "classes": ["LinkParserTest", "QualityPickerTest", "HistoryStoreTest", "QueueRunnerTest", "FileNamesTest", "PageSignalsTest"] },
+  "lint": { "errors": 0, "warnings": 6, "warningTypes": ["SetJavaScriptEnabled", "Overdraw", "ButtonStyle x4"] },
+  "apk": "dist/douyin-downloader-android-0.1.1.apk",
+  "apkBytes": 187266,
+  "apkSha256": "CF2518AAD55527C48A36A8CDA31069A4BB99DD71A14F5E064047352FF3A6BC6F",
+  "signature": { "scheme": "v2", "certificate": "CN=Android Debug, O=Android, C=US" },
+  "deviceTest": "0.1.0 failed on the user's phone: both highest and compatibility modes timed out after 20s",
+  "change": [
+    "detail API responses are intercepted and refetched in Java, so quality data no longer depends on JS hook timing",
+    "third-party cookies are enabled and the page loads with the desktop Chrome UA used by the working Windows client",
+    "the page WebView is attached invisible and can be shown as a full-screen preview for manual verification; the deadline extends while the preview is open",
+    "a diagnostics log (page stages, snapshot summary, detail API hits, verification signal) can be copied from the app"
+  ],
+  "note": "Not yet verified on a device. The user's failing run is the reason for this change; the diagnostics log will show whether the page is blocked by verification or the detail API is reached."
+}
