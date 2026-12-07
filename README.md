@@ -1,6 +1,16 @@
 # 抖音下载器 · Windows 0.1.4 · Android 0.1.0
 
+[公开源码](https://github.com/a0912431221-arch/douyin-downloader) · [下载与更新](https://github.com/a0912431221-arch/douyin-downloader/releases)
+
 同一套解析与画质选择规则的两个客户端：Windows 桌面版（Electron）和安卓 App（原生 Java）。粘贴抖音分享内容即可解析、选择最高可用画质并保存，不做二次压缩。
+
+## 下载
+
+在 [Releases](https://github.com/a0912431221-arch/douyin-downloader/releases/tag/v0.1.4) 页面下载：
+
+- Windows：`douyin-downloader-windows-x64-0.1.4.zip`（解压后运行 `DouyinDownloader.exe`）
+- Android：`douyin-downloader-android-0.1.0.apk`（调试证书签名，最低 Android 10）
+
 
 ## Windows 版
 
