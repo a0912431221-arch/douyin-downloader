@@ -1,0 +1,26 @@
+{
+  "version": "0.1.3",
+  "targetId": "7708004713992434027",
+  "mode": "highest",
+  "guiStatus": "download-complete",
+  "bytes": 14551467,
+  "sha256": "4627ec24c6effd48923a8e0fce3a6498ffa7438b98dce499042502c571dd9b11",
+  "mp4TrackDimensions": [
+    {
+      "width": 0,
+      "height": 0
+    },
+    {
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "metadata": {
+    "width": 1080,
+    "height": 1920,
+    "bitrate": 5947567
+  },
+  "previewAutoShown": false,
+  "packagedSourcesMatch": true,
+  "testsPassed": 24
+}

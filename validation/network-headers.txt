@@ -1,0 +1,90 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+HTTP/1.1 302 Found
+Server: Tengine
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Date: Sun, 06 Dec 2026 12:22:04 GMT
+Location: https://www.iesdouyin.com/share/video/7708565670058129913/?region=CN&mid=7656785281357466410&u_code=c0hcg218el1&did=MS4wLjABAAAAjfydYK516e5zTK2Wx_2UT3AhpqiZauGa51fg9acY-T3c9ONRmmSNLvUixeliS_XP&iid=MS4wLjABAAAAxrgikyNuoLzSzsuki3cEFI5qsGGVXQ8Ej-vAvTl07mfz2fpc71qER1u0yNeQVWEc&with_sec_did=1&video_share_track_ver=&titleType=title&share_sign=KKlwG5sTLr0uuv0CNcAib2xiYlLw3rr2QEk.93T.LwU-&share_version=410100&ts=1795178332&from_aid=1128&from_ssr=1&share_track_info=%7B%22link_description_type%22%3A%22%22%7D&utm_source=copy&utm_campaign=client_share&utm_medium=android&app=aweme&ug_share_id=d4e6a9fc8a31b_1795180578125&activity_info=%7B%22social_author_id%22%3A%227549818675336447033%22%2C%22social_share_id%22%3A%22498492661050906_1795180578124%22%2C%22social_share_time%22%3A%221795180578%22%2C%22social_share_user_id%22%3A%22498492661050906%22%7D&share_extra_params=%7B%22schema_type%22%3A%221%22%7D
+X-Tt-Logid: 20261206202204986296C264B5998F815F
+Server-Timing: inner; dur=41,tt_agw; dur=33
+x-tt-trace-host: 0192b8aa8bb5840730128ae0088e223f62185b30beb10a8b9a8294febd16c132911f18e6aa7fde57b218fdd598151347de159827186956008bc39b009e0312c83569cd1f67c2ffb45c04c9d108b95ad7ef64b6b451b77b845171c53ea6bd8b99db
+x-tt-trace-tag: id=03;cdn-cache=miss;type=dyn
+x-tt-trace-id: 00-261206202204986296C264B5998F815F-494300A88CA33A45-00
+server-timing: cdn-cache;desc=MISS,edge;dur=0,origin;dur=90
+Via: dynamic5.cn4717[90,0]
+Timing-Allow-Origin: *
+EagleId: b7f0833517965597241575888e
+
+HTTP/1.1 302 Found
+Server: Tengine
+Content-Type: text/html; charset=utf-8
+Content-Length: 183
+Connection: keep-alive
+Date: Sun, 06 Dec 2026 12:22:04 GMT
+X-Tt-Logid: 2026120620220451B374F8851138D6B73B
+Location: https://www.douyin.com/video/7708565670058129913?previous_page=app_code_link
+reporting-endpoints: default="https://mon.zijieapi.com/monitor_browser/collect/batch/security/?bid=aweme_share"
+  0    183   0      0   0      0      0      0                              0
+  0    183   0      0   0      0      0      0                              0
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+X-Download-Options: noopen
+content-security-policy: script-src nonce-argus-csp-token 'unsafe-eval' 'unsafe-inline' *.bytescm.com *.bytecdn.com *.ibytedapm.com *.bytetos.com *.unpkg.com *.zijieapi.com *.bytegoofy.com *.bytedance.net *.yhgfb-cn-static.com;upgrade-insecure-requests;report-to default;frame-ancestors *.douyin.com *.iesdouyin.com *.bytedance.net
+
+  0      0   0      0   0      0      0      0                              0
+content-security-policy-report-only: connect-src 'self' blob: data: ws: wss: bytedance: snssdk1128: android-webview-video-poster: *.zijieapi.com *.ibytedapm.com *.bytetos.com *.bytednsdoc.com *.zijieimg.com *.zjurl.cn *.pstatp.com *.bytecdn.cn *.bytecdn.com *.isnssdk.com *.365yg.com *.ipstatp.com *.amemv.com *.ibytedtos.com *.ixigua.com *.ixiguavideo.com *.hypstarcdn.com *.tiktokcdn.com *.topbuzzcdn.com *.muscdn.com *.huoshanzhibo.com *.huoshanxiaoshipin.cn *.huoshanxiaoshipin.net *.huoshanvideo.cn *.huoshanvideo.net *.ieshuodong.cn *.ieshuodong.net *.byteoversea.com *.byted.org *.bytedance.net *.bytescm.com *.bytedance.com *.toutiaocloud.com *.snssdk.com *.toutiao.com *.huoshan.com *.douyin.com *.douyincdn.com *.jinritemai.com *.chengzijianzhan.com *.baike.com *.ribaoapi.com *.bytexservice.com *.pglstatp-toutiao.com *.oceanengine.com *.dyvideotape.com *.alicdn.com *.iesdouyin.com *.m.douyin.com *.byteimg.com *.zjcdn.com *.bytednsdoc.com *.douyinpic.com *.douyinstatic.com *.bdxiguaimg.com *.bdxiguastatic.com *.bytegoofy.com *.unpkg.com *.unpkg.byted-static.com *.draftstatic.com *.bytetcc.com *.yhgfb-cn-static.com http://127.0.0.1:* https://127.0.0.1:* http://localhost:* https://localhost:* *.huoshanstatic.com *.idouyinvod.com:* *.douyinvod.com:* *.volcsiriusbd.com:* *.volcsirius.com:*  *.tt.x.bsgslb.cn:* *.dy.zzcdnx.com:*  *.qc.bsccdn.net:* *.smtcdns.com:* *.ugslb.com:* *.livehwc3.cn:* *.smtcdns.net:* *.bytefcdnrd.com:* *.ksyungslb.com:* *.ksyungslb2.com:* *.ourdvsss.com:* *.tbcache.com:* *.jomodns.com:* *.douyincdn.com:* *.ixigua.com:* *.bdxigualive.com:* *.pstatp.com:* *.douyinliving.com:* *.picovr.com:* *.huoshanlive.com:* *.ihuoshanlive.com:* *.volccdn.com:* *.bestv.com.cn:* *.bytefcdn.com:* *.qnqcdn.net:*  *.jomoxc.com *.jomoxd.com *.a.bdycdn.cn *.hiecheimaetu.com:* *.ppio.cloud:* *.weilayun.com:* *.saxysec.com:* *.saxyit.com:* *.saxydc.com:* *.sjxysec.com:* *.sjxydc.com:* *.vegslb.com:*;script-src nonce-argus-csp-token 'unsafe-eval' 'unsafe-inline' *.bytescm.com *.bytecdn.com *.ibytedapm.com *.bytetos.com *.unpkg.com *.zijieapi.com *.bytegoofy.com *.bytedance.net *.yhgfb-cn-static.com;upgrade-insecure-requests;report-to default;frame-ancestors *.douyin.com *.iesdouyin.com *.bytedance.net
+Server-Timing: inner; dur=87,tt_agw; dur=59
+Set-Cookie: ttwid=1%7CUMAmJzd5_YMfzRx7IT0IIS2yI3u7p1RywqS8rvHz0Z0%7C1796559724%7C490d167186bec05f1e31937c57467e0331c634750042011fb2b54bd26f8fa3ca; Domain=.iesdouyin.com; Path=/; Expires=Wed, 01 Dec 2027 12:22:04 GMT; HttpOnly
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Access-Control-Allow-Credentials: true
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+x-tt-trace-host: 0192b8aa8bb5840730128ae0088e223f62666802f30731df2d55946ef69fc880da4fda2a9a7636c0b75154eb15b90dc0de453a98b1343e53167f42c34d241b3afc908b0c0b17f19717f4f9e64d3c42caf694f417b3af43d7c0a832c6d1715e059c86acd10d948c30f857c43016f342a789
+x-tt-trace-tag: id=03;cdn-cache=miss;type=dyn
+x-tt-trace-id: 00-26120620220451B374F8851138D6B73B-294DA75D8F6DDA59-00
+server-timing: cdn-cache;desc=MISS,edge;dur=0,origin;dur=231
+Via: dynamic2.cn4717[231,0]
+Timing-Allow-Origin: *
+EagleId: b7f0833217965597242938048e
+
+HTTP/1.1 404 Not Found
+Date: Sun, 06 Dec 2026 12:22:04 GMT
+Content-Type: text/plain; charset=utf-8
+Connection: keep-alive
+cache-control: no-store
+Vary: Accept-Encoding, Accept-Encoding
+X-Frame-Options: DENY
+X-XSS-Protection: 1; mode=block
+X-Download-Options: noopen
+X-Content-Type-Options: nosniff
+content-security-policy: upgrade-insecure-requests ;frame-ancestors https://pc.xgo.bytedance.net https://tcs.bytedance.net https://*.douyin.com https://modelscale.bytedance.net https://modelscale.jijixiangshangabc.com https://aidp.bytedance.com https://aidp.bytedance.net https://lf11-friday-sign.byteadverts.com https://lf5-friday-sign.byteadverts.com https://lf26-friday-sign.byteadverts.com https://oceanengineai.oceanengine.com https://www.aidp-cqc.com https://lpds.cn.goofy.app https://lpds.boe.goofy.app https://tcs.jiyunhudong.com https://aup.jijixiangshangabc.com https://juren.bytedance.net https://juren.jiyunhudong.com https://byteworks.bytedance.com https://rock.bytedance.net https://rock.jiyunhudong.com https://rock.jijixiangshangabc.com blob:;script-src 'report-sample' 'strict-dynamic' 'nonce-2IdEqBlJgZYYzB3xVcro2' 'wasm-unsafe-eval' 'unsafe-eval' 'self' *.bytedance.com *.bytedance.net *.pstatp.com *.bytednsdoc.com *.bytescm.com *.douyin.com *.bytegoofy.com *.snssdk.com *.byted-static.com *.huoshanstatic.com *.douyinstatic.com *.ibytedapm.com *.zijieapi.com *.bytetos.com *.yhgfb-cn-static.com *.byteimg.com blob:;report-uri https://i.snssdk.com/log/sentry/v2/api/slardar/main/?ev_type=csp&bid=douyin_web;report-to main-endpoint;base-uri 'self' *.douyinstatic.com *.bytedance.com *.iesdouyin.com *.bytegecko.com *.douyin.com blob: *.amemv.com *.bytetos.com *.bytedance.net bitbrowser: javascript: data: douyin-pc: sslocal:;object-src 'self' *.wishment.com *.douyin.com
+content-security-policy-report-only: upgrade-insecure-requests ;frame-ancestors https://pc.xgo.bytedance.net https://tcs.bytedance.net https://*.douyin.com https://modelscale.bytedance.net https://modelscale.jijixiangshangabc.com https://aidp.bytedance.com https://aidp.bytedance.net https://lf11-friday-sign.byteadverts.com https://lf5-friday-sign.byteadverts.com https://lf26-friday-sign.byteadverts.com https://oceanengineai.oceanengine.com https://www.aidp-cqc.com https://lpds.cn.goofy.app https://lpds.boe.goofy.app https://tcs.jiyunhudong.com https://aup.jijixiangshangabc.com https://juren.bytedance.net https://juren.jiyunhudong.com https://byteworks.bytedance.com https://rock.bytedance.net https://rock.jiyunhudong.com https://rock.jijixiangshangabc.com blob:;script-src 'report-sample' 'strict-dynamic' 'nonce-2IdEqBlJgZYYzB3xVcro2' 'wasm-unsafe-eval' 'unsafe-eval' 'self' *.bytedance.com *.bytedance.net *.pstatp.com *.bytednsdoc.com *.bytescm.com *.douyin.com *.bytegoofy.com *.snssdk.com *.byted-static.com *.huoshanstatic.com *.douyinstatic.com *.ibytedapm.com *.zijieapi.com *.bytetos.com *.yhgfb-cn-static.com *.byteimg.com blob:;report-uri https://i.snssdk.com/log/sentry/v2/api/slardar/main/?ev_type=csp&bid=douyin_web;report-to main-endpoint;base-uri 'self' *.douyinstatic.com *.bytedance.com *.iesdouyin.com *.bytegecko.com *.douyin.com blob: *.amemv.com *.bytetos.com *.bytedance.net bitbrowser: javascript: data: douyin-pc: sslocal:;object-src 'self' *.wishment.com *.douyin.com;frame-src 'self' *.douyin.com:* *.bytedance.net:* *.bytegecko.com:* *.yhgfb-cn-static.com:* *.yhgtb-cn-static.com:* *.bytedance.com:* *.toutiao.com:* *.toutiaopage.com:* *.jinritemai.com:* *.chengzijianzhan.com:* *.chengzijianzhan.cc:* *.chengzijianzhana.com:* *.chengzijianzhanb.com:* *.chengzijianzhan.net:* aip.chengzijianzhan.cn:* bitbrowser: blob:
+Reporting-Endpoints: main-endpoint="https://mon.zijieapi.com/monitor_browser/collect/batch/security/?bid=douyin_web", default="https://mon.zijieapi.com/monitor_browser/collect/batch/security/?bid=douyin_web"
+X-Tt-Logid: 20261206202204CD8D983DE8CBA0FA82EA
+to-env: 
+X-Agw-Info: EH-2LdTNBO9GOiHoY56OkUxMuer8D1-KnS74nrtsg0BO_b9lEqZKFet2NKegxAWhk9n-ep97AWy5MAaOSzDE3S4mrZ7_ZRFNoVB7tBTn68o1sQQzOHK0t8UOqyKINuPdY__H21IYYVwwJryV9elpXogpogAc9ol-f6p_
+Server-Timing: cdn-cache;desc=MISS, edge;dur=1, origin;dur=338
+Set-Cookie: ttwid=1%7C_8HcMxoBlsACm2F2O7MMI3Wd9z469DIw1OPSv6DdzHA%7C1796559724%7C09cf99c91568b10da2c6a6f1c0d9cbb5880d205b13b431696ea588eb7ffc04d2; Domain=.douyin.com; Path=/; Expires=Wed, 01 Dec 2027 12:22:04 GMT; HttpOnly; Secure
+Set-Cookie: enter_pc_once=1; path=/; expires=Wed, 19 Apr 2028 12:22:04 GMT; domain=douyin.com; samesite=none; secure
+Set-Cookie: UIFID_TEMP=ee63bad2f907546fd296da1aec363322ab8b429407934f38a8ad2062f661661abf02d4711b866cff21df0a1d3000910e616229862932ba8f7811db5af911b63de9307ab214d4eb9646c0e23da183e195; path=/; expires=Wed, 19 Apr 2028 12:22:04 GMT; domain=douyin.com; secure
+Set-Cookie: UIFID_TEMP=ee63bad2f907546fd296da1aec363322ab8b429407934f38a8ad2062f661661abf02d4711b866cff21df0a1d3000910e616229862932ba8f7811db5af911b63de9307ab214d4eb9646c0e23da183e195; path=/; expires=Wed, 19 Apr 2028 12:22:04 GMT; domain=douyin.com; samesite=none; secure
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Access-Control-Allow-Credentials: true
+x-tt-trace-host: 0115ffcf19c92a95541393850f9bd16f2ee728e6d55b86090c0d1d229f9b6ee85e944eec79d4dcf7ee3964ee7c0fbd23a062de1ed707164ffcadc6d9a951cb5e76353e7bcc90b1810dfb66f1ac09047ab6a6c9cc6a555a9dc49de2cf91ffee57cc8c867c2080b7d516731fcbebfedc4d86b3712f0e4114e5cdb11fc72637ad963b
+x-tt-trace-tag: id=26;cdn-cache=miss;type=dyn
+x-tt-trace-id: 00-261206202204CD8D983DE8CBA0FA82EA-438CFBA22E9DE212-00
+Server: TLB
+via: CHN-GDdongguan-CMCC8-CACHE9[339],CHN-GDdongguan-CMCC8-CACHE9[ovl,338]
+X-CCDN-REQ-ID-46B1: 25b66d5f14e9dfba7a61c98938588080
+x-tt-supplier-id: 0_9
+server-timing: inner; dur=284,tt_agw; dur=278
+

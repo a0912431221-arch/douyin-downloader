@@ -1,0 +1,9 @@
+<resources>
+    <color name="launcher_background">#0C1115</color>
+    <color name="page_background">#11131B</color>
+    <color name="panel_background">#1A1F2D</color>
+    <color name="text_primary">#EEF0FA</color>
+    <color name="text_muted">#A5ACC0</color>
+    <color name="accent">#88E3D1</color>
+    <color name="error">#FF8D8D</color>
+</resources>

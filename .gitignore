@@ -1,0 +1,11 @@
+dist/
+node_modules/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.log
+.arch/
+.scratch/
+.tools/
+validation/**/profile/
+validation/*.mp4

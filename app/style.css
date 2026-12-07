@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#11131b;color:#eef0fa;font:15px 'Microsoft YaHei',sans-serif}main{max-width:810px;margin:auto;padding:34px 40px}.badge{color:#8ddfd1;font-size:11px;letter-spacing:2px}h1{font-size:29px;margin:15px 0 9px}.intro,footer,#folder{color:#a5acc0;line-height:1.8}.intro{margin-bottom:28px}label{display:block;font-size:13px;margin-bottom:10px}textarea{width:100%;height:115px;resize:vertical;background:#1c2030;color:white;border:1px solid #394159;border-radius:12px;padding:15px;font:14px 'Microsoft YaHei',sans-serif;outline-color:#80ded0}.row{display:flex;gap:10px;margin-top:12px}button{border:0;border-radius:8px;background:#88e3d1;color:#142824;padding:12px 19px;font:600 13px 'Microsoft YaHei',sans-serif;cursor:pointer}button.sub{background:#242b3d;color:#dbe0ee}button:disabled{opacity:.4;cursor:default}#folder{font-size:12px;overflow-wrap:anywhere}.actions{margin:22px 0}section{border:1px solid #30374a;border-radius:12px;padding:16px}progress{width:100%;height:6px;accent-color:#88e3d1}#status{line-height:1.7;font-size:13px;overflow-wrap:anywhere}footer{font-size:11px;margin-top:20px}
+
+select{width:100%;background:#1c2030;color:#eef0fa;border:1px solid #394159;border-radius:8px;padding:12px;font:13px 'Microsoft YaHei',sans-serif}#quality-status{color:#8ddfd1;font-size:12px;line-height:1.7}select:disabled{opacity:.5}
+
+#queue{list-style:none;margin:14px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+.queue-item{display:flex;align-items:center;gap:10px;background:#1a1f2d;border:1px solid #303749;border-radius:8px;padding:8px 10px;font-size:12px}
+.queue-item .state{flex:0 0 52px;color:#a8b0c4}
+.queue-item .label{flex:1;overflow-wrap:anywhere;color:#dfe4f2}
+.queue-item.running{border-color:#4f9e8f}.queue-item.running .state{color:#88e3d1}
+.queue-item.done .state{color:#7bd88f}.queue-item.failed .state{color:#ff8d8d}.queue-item.canceled .state{color:#8d94a8}
+button.tiny{padding:5px 10px;font-size:11px;border-radius:6px}
+#history-section{margin-top:18px}#history-section h2{font-size:13px;color:#a5acc0;margin:0 0 10px}
+#history{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#history li{display:flex;align-items:center;gap:10px;font-size:12px;color:#c7cde0;background:#171c29;border-radius:8px;padding:8px 10px}
+#history .label{flex:1;overflow-wrap:anywhere}

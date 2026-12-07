@@ -1,0 +1,8 @@
+{
+  "artifact": "douyin-downloader-windows-x64.zip",
+  "bytes": 205302224,
+  "sha256": "ff9f015be5a04948f5c6bf0a5fce5852bb7c31649c3942e2522cab534fd5341b",
+  "builtAtUtc": "2026-12-06T13:00:19.8634928Z",
+  "version": "0.1.0",
+  "verification": "8 core tests pass; real shortlink resolves; real MP4 save replay hash matches; native UI startup fails 0x80000003"
+}

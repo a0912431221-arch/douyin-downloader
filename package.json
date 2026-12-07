@@ -1,0 +1,20 @@
+{
+  "name": "douyin-downloader",
+  "version": "0.1.4",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "description": "Local Windows downloader for Douyin share links",
+  "author": "Local Tools",
+  "main": "app/main.cjs",
+  "build": {
+    "appId": "local.douyin.downloader",
+    "productName": "DouyinDownloader",
+    "electronVersion": "45.6.1",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {"output": "dist"},
+    "files": ["app/**/*", "package.json", "README.md"],
+    "win": {"target": [{"target": "portable", "arch": ["x64"]}], "artifactName": "douyin-downloader-windows-x64.exe", "signAndEditExecutable": false},
+    "portable": {"artifactName": "douyin-downloader-windows-x64.exe", "requestExecutionLevel": "user"}
+  }
+}

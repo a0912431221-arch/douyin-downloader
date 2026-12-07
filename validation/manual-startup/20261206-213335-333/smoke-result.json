@@ -1,0 +1,10 @@
+{
+  "loaded": true,
+  "packaged": true,
+  "electron": "45.6.1",
+  "security": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false
+  }
+}

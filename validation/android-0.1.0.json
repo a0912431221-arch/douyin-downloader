@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "platform": "android",
+  "date": "2026-12-07",
+  "applicationId": "local.douyindl",
+  "versionCode": 1,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "compileSdk": 35,
+  "tests": { "total": 12, "passed": 12, "classes": ["LinkParserTest", "QualityPickerTest", "HistoryStoreTest", "QueueRunnerTest"] },
+  "lint": {
+    "errors": 0,
+    "warnings": 4,
+    "warningTypes": ["SetJavaScriptEnabled", "Overdraw", "ButtonStyle x2"]
+  },
+  "apk": "dist/douyin-downloader-android-0.1.0.apk",
+  "apkBytes": 159202,
+  "apkSha256": "CF1AC5DFC17C64E994033A700EEAB2C0936299A66C4DA07A2790998E0CA36570",
+  "signature": { "scheme": "v2", "certificate": "CN=Android Debug, O=Android, C=US" },
+  "deviceTest": "not run; no Android device connected to this build environment",
+  "note": "Metadata acquisition relies on a WebView fetch/XHR hook; Android 16 device verification of real download, quality selection and background service behaviour is pending."
+}

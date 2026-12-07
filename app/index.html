@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>抖音视频下载 · 0.1.4</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<div class="badge">WINDOWS · 0.1.4 · 批量后台下载</div>
+<h1>把喜欢的视频，保存下来。</h1>
+<p class="intro">粘贴一条或多条分享链接，按顺序后台下载。只有点击预览，才显示视频窗口。</p>
+<label for="share">抖音分享链接 / 完整分享内容（可一次粘贴多条）</label>
+<textarea id="share" placeholder="例如：复制打开抖音，看看这条视频 https://v.douyin.com/…&#10;每行一条，最多 20 条，按顺序下载"></textarea>
+<div class="row"><button id="paste" class="sub">从剪贴板粘贴</button><button id="choose" class="sub">选择保存位置</button></div>
+<p id="folder">默认保存到：视频 / 抖音下载</p>
+<label for="quality">下载画质</label>
+<select id="quality"><option value="highest">最高可用画质（默认，不二次压缩）</option><option value="current">当前播放画质（兼容模式，非最高画质保证）</option></select>
+<div class="row actions"><button id="start">解析并下载</button><button id="cancel" class="sub" disabled>取消</button><button id="preview" class="sub">预览 / 手动验证</button></div>
+<section aria-live="polite"><progress id="progress" max="100" value="0"></progress><p id="status">准备好了。粘贴一条抖音视频分享链接即可开始。</p><p id="quality-status"></p><ul id="queue" hidden></ul><button id="open" class="sub">打开保存文件夹</button></section>
+<section id="history-section"><h2>最近下载</h2><ul id="history" hidden></ul></section>
+<footer>默认从目标视频提供的画质档位中选择最高分辨率、同分辨率优先较高码率。不进行二次压缩，不承诺获取作者上传前的原始文件。<br>需要登录或验证时，请自行点击预览。无法确认画质时会提示，不会自动降级。兼容模式仅保存当前播放版本。<br>失败的链接可以单独重试，不用重新粘贴；取消会停止当前下载并取消其余等待中的链接。</footer>
+</main><script src="renderer.js"></script></body></html>

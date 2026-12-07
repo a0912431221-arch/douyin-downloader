@@ -1,0 +1,20 @@
+{
+  "version": "0.1.4",
+  "platform": "windows-x64",
+  "date": "2026-12-07",
+  "tests": { "file": "tests/*.test.cjs", "total": 39, "passed": 39 },
+  "packagedSourcesMatch": true,
+  "packageCheck": "tools/verify-package.cjs",
+  "exeBytes": 250807296,
+  "zip": "dist/douyin-downloader-windows-x64-0.1.4.zip",
+  "zipBytes": 174838676,
+  "zipSha256": "F50AC9E2D0547A30F252525B2C8CE055C249D71B5F491A5D25EF6731649AE89B",
+  "guiDownload": "not verified for this build; 0.1.3 real-window download remains the latest GUI evidence",
+  "guiSmokeInManagedShell": "packaged app exits with code 9 before app logging (environment-specific, same as previous releases)",
+  "changed": [
+    "one paste with several links downloads sequentially as a queue",
+    "per-item retry/remove without re-pasting",
+    "persisted download history with open-location",
+    "cancel stops the running download and cancels the remaining queue"
+  ]
+}

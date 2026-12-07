@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-12-06T12:58:21.153Z",
+  "scope": "production saveVideo with local HTTP replay of real Douyin MP4; not fresh extraction or GUI E2E",
+  "bytes": 14551467,
+  "originalSha256": "4627ec24c6effd48923a8e0fce3a6498ffa7438b98dce499042502c571dd9b11",
+  "savedSha256": "4627ec24c6effd48923a8e0fce3a6498ffa7438b98dce499042502c571dd9b11",
+  "matched": true
+}

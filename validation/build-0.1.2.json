@@ -1,0 +1,8 @@
+{
+  "version": "0.1.2",
+  "packagedSourcesMatch": true,
+  "exe": "dist/fix-0.1.2/win-unpacked/DouyinDownloader.exe",
+  "asarSha256": "5ea762268139f91687d4e4ade62a4ff72f2c646544442b20667741fed6eacd4b",
+  "testsPassed": 22,
+  "liveHighestQualityVerified": false
+}

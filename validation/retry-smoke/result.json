@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-06T13:12:42.9738702Z",
+  "downloader": {
+    "exitCode": -2147483645,
+    "stderrEmpty": true,
+    "smokeReportExists": false
+  },
+  "originalElectron": {
+    "exitCode": -2147483645
+  },
+  "previousAudioClient": {
+    "exitCode": -2147483645
+  },
+  "electronNodeMode": {
+    "version": "v24.23.0",
+    "passed": true
+  },
+  "desktopControl": {
+    "error": "Managed execution requires a usable CODEX_CLI_PATH",
+    "available": false
+  },
+  "coreTests": {
+    "failed": 0,
+    "passed": 8
+  },
+  "conclusion": "Failure reproduced before app JS; native Electron and prior audio client fail identically in this execution context. Root cause unconfirmed; user desktop launch still required."
+}
