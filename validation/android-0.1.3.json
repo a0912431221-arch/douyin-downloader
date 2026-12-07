@@ -1,0 +1,24 @@
+{
+  "version": "0.1.3",
+  "platform": "android",
+  "date": "2026-12-07",
+  "applicationId": "local.douyindl",
+  "versionCode": 4,
+  "minSdk": 29,
+  "targetSdk": 35,
+  "compileSdk": 35,
+  "tests": { "total": 17, "passed": 17 },
+  "lint": { "errors": 0, "warnings": 9 },
+  "apk": "dist/douyin-downloader-android-0.1.3.apk",
+  "apkBytes": 3229523,
+  "apkSha256": "4A12D7FE0A4DAF75AB32C4009A49E78A488B80F1BC8F0B54CFC6E16CEA7D3593",
+  "signature": { "scheme": "v2", "certificate": "CN=Android Debug, O=Android, C=US" },
+  "deviceTest": "0.1.2 diagnostics: page requested /aweme/v1/web/aweme/detail/ (resource entry) but details=0, so the request came from the service worker and bypassed both shouldInterceptRequest and the window hook",
+  "change": [
+    "ServiceWorkerControllerCompat interception for detail requests issued by the service worker",
+    "page-side refetch of the exact signed detail URL found in performance entries, plus CacheStorage fallback, delivered through the JS bridge",
+    "full resource URL (400 chars) logged for diagnosis"
+  ],
+  "referenceApp": "The WeChat-received 龙猫工具大师 6.2.0 delegates Douyin parsing to its own server (api-tool.xiaoxiaobite.com), so its approach is not transferable to a local-only app.",
+  "note": "Not verified on a device."
+}

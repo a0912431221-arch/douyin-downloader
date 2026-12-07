@@ -77,6 +77,20 @@ Windows 0.1.4 新增批量队列、逐条失败/取消状态、失败重试、�
 - 画质元数据通过隐藏 WebView 的 fetch/XHR 钩子获取，再在 Java 侧按目标 ID 过滤；WebView 现在插入到应用内容层之后，不会截获触摸。这仍是本版最大的未验证风险点。
 
 
+## Android 0.1.2 诊断与 0.1.3 修复（2026-12-07）
+
+0.1.2 诊断显示 `resources 1 .../aweme/v1/web/aweme/detail/?device_platform=webapp&aid=6383...`，但 `details=0`：页面发出了详情请求，`shouldInterceptRequest` 与 window 钩子都没看到，说明请求由 Service Worker 发出。
+
+0.1.3 增加两条路径（尚未真机验证）：
+
+- 从 `performance` 取页面自己发出的带签名详情 URL，在页面上下文用 `fetch(url,{credentials:'include'})` 重取，经 JS 桥返回；失败时从 CacheStorage 匹配同一 URL。
+- 通过 `ServiceWorkerControllerCompat` 为 Service Worker 的详情请求注册拦截器，能读到就自行重取解析。
+- 资源 URL 日志放宽到 400 字。
+
+构建验证：17 项 JUnit 测试通过；lint 0 错误 9 警告；APK v2 签名，3,229,523 字节，SHA256 `4A12D7FE0A4DAF75AB32C4009A49E78A488B80F1BC8F0B54CFC6E16CEA7D3593`。
+
+参考软件：微信收到的「龙猫工具大师」6.2.0（com.appdream.android.douyina）为 React Native 应用，把短链交给自有服务器 `api-tool.xiaoxiaobite.com` 解析，属服务端方案，本地 App 无法照搬。
+
 ## Android 0.1.1 真机诊断与 0.1.2 修复（2026-12-07）
 
 用户提供 0.1.1 诊断日志：页面开始/结束正常，注入结果为 hooked，快照 `videos=1 src=- w=0 h=0 scripts=9 signal=content`，25 秒后 `details=0`。结论：页面能打开、脚本能注入，但详情接口从未被请求，视频元素也没有源，且不是安全验证页——页面脚本没有走到取数/播放阶段。

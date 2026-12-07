@@ -17,6 +17,8 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
 import androidx.webkit.ScriptHandler;
+import androidx.webkit.ServiceWorkerClientCompat;
+import androidx.webkit.ServiceWorkerControllerCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
@@ -132,6 +134,7 @@ public final class MetadataCollector {
         } else {
             log("inject-document-start", "unsupported");
         }
+        installServiceWorkerInterceptor();
         view.setWebViewClient(new WebViewClient() {
             @Override public void onPageStarted(WebView web, String url, android.graphics.Bitmap favicon) {
                 log("page-started", shorten(url));
@@ -183,6 +186,36 @@ public final class MetadataCollector {
         if (settled || view == null) return;
         view.evaluateJavascript(NUDGE_JS, null);
         log("nudge", String.valueOf(round));
+    }
+
+    private void installServiceWorkerInterceptor() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST)) {
+            log("sw-interceptor", "unsupported");
+            return;
+        }
+        try {
+            ServiceWorkerControllerCompat controller = ServiceWorkerControllerCompat.getInstance();
+            controller.setServiceWorkerClient(new ServiceWorkerClientCompat() {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                    String url = request.getUrl() == null ? null : request.getUrl().toString();
+                    if (!PageSignals.isDetailApi(url) || !intercepted.add("sw:" + url)) return null;
+                    log("sw-detail", clip(url, 300));
+                    return interceptDetail(request, url);
+                }
+            });
+            log("sw-interceptor", "installed");
+        } catch (Throwable error) {
+            log("sw-interceptor-failed", String.valueOf(error.getMessage()));
+        }
+    }
+
+    private void refetchKnownDetailUrls() {
+        WebView view = webView;
+        if (settled || view == null) return;
+        view.evaluateJavascript(DETAIL_REFETCH_JS, value -> {
+            if (value != null && !"null".equals(value) && !"0".equals(value) && !"-1".equals(value)) log("refetch", String.valueOf(value));
+        });
     }
 
     public void showPreview() {
@@ -292,6 +325,7 @@ public final class MetadataCollector {
                 ready(videoSource, 0, 0, "当前播放画质（分辨率未知）");
             }
         });
+        refetchKnownDetailUrls();
         if (best != null && System.currentTimeMillis() - bestAt >= SETTLE_MS && System.currentTimeMillis() - startedAt >= MIN_SEARCH_MS) {
             ready(best.url, best.width, best.height, "已识别尺寸档位中最高：" + best.describe());
         }
@@ -323,7 +357,7 @@ public final class MetadataCollector {
             int resourceCount = resources instanceof List ? ((List<?>) resources).size() : 0;
             if (resourceCount > 0 && resourceCount != lastResourceCount) {
                 lastResourceCount = resourceCount;
-                log("resources", resourceCount + " " + shorten(String.valueOf(((List<?>) resources).get(0))));
+                log("resources", resourceCount + " " + clip(String.valueOf(((List<?>) resources).get(0)), 400));
             }
             Object visibility = snapshot.get("visibility");
             String summary = "videos=" + videos + " src=" + (videoSource.isEmpty() ? "-" : "yes") + " w=" + videoWidth + " h=" + videoHeight
@@ -419,6 +453,11 @@ public final class MetadataCollector {
         return value.length() > 120 ? value.substring(0, 120) + "…" : value;
     }
 
+    private static String clip(String value, int max) {
+        if (value == null) return "";
+        return value.length() > max ? value.substring(0, max) + "…" : value;
+    }
+
     private final class Bridge {
         @JavascriptInterface
         public void receive(String json) {
@@ -461,6 +500,20 @@ public final class MetadataCollector {
             + "XMLHttpRequest.prototype.open=function(m,u){this.__dl=u;return open.apply(this,arguments);};"
             + "XMLHttpRequest.prototype.send=function(){var x=this;try{if(wanted(this.__dl))x.addEventListener('load',function(){try{send(x.responseText);}catch(e){}});}catch(e){}return sendX.apply(this,arguments);};"
             + "return 'hooked';})()";
+
+    private static final String DETAIL_REFETCH_JS = "(function(){try{"
+            + "if(!window.__dlRefetched)window.__dlRefetched={};"
+            + "function send(t){try{if(t&&t.length<4000000)window.dlBridge.receive(t);}catch(e){}}"
+            + "function fromCache(u){try{if(!window.caches)return;caches.match(u).then(function(r){return r?r.text():'';})"
+            + ".then(function(t){if(t)send(t);}).catch(function(){});}catch(e){}}"
+            + "var urls=performance.getEntriesByType('resource').map(function(e){return e.name||'';})"
+            + ".filter(function(n){return /aweme\\/detail/.test(n);});"
+            + "var fresh=urls.filter(function(u){return !window.__dlRefetched[u];}).slice(-3);"
+            + "fresh.forEach(function(u){window.__dlRefetched[u]=1;"
+            + "fromCache(u);"
+            + "fetch(u,{credentials:'include'}).then(function(r){return r.text();})"
+            + ".then(send).catch(function(){fromCache(u);});});"
+            + "return fresh.length;}catch(e){return -1;}})()";
 
     private static final String NUDGE_JS = "(function(){try{"
             + "var v=document.querySelector('video');"
